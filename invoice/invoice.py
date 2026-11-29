@@ -40,7 +40,7 @@ class Invoice:
 
     def discount(self) -> int:
         sub = self.subtotal()
-        return percent_of(sub, VOLUME_DISCOUNT_RATE) if sub >= VOLUME_DISCOUNT_FROM else 0
+        return percent_of(sub, VOLUME_DISCOUNT_RATE) if sub > VOLUME_DISCOUNT_FROM else 0
 
     def tax(self) -> int:
         return percent_of(self.subtotal() - self.discount(), self.tax_rate)
