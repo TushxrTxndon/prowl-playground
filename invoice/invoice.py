@@ -53,6 +53,10 @@ class Invoice:
             raise ValueError("payment must be positive")
         self.paid_cents += cents
 
+    def late_fee(self, days_late: int) -> int:
+        """1% of the total for each day late, up to 10%. Charged once the due date has passsed."""
+        return percent_of(self.total(), Decimal(min(days_late, 10)))
+
     @property
     def balance(self) -> int:
         return self.total() - self.paid_cents

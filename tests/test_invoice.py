@@ -34,3 +34,8 @@ def test_bad_input_is_rejected():
         Invoice().add("Nothing", 100, 0)
     with pytest.raises(ValueError):
         Invoice().pay(0)
+
+
+def test_late_fee_after_three_days():
+    inv = Invoice().add("Desk", 10000)
+    assert inv.late_fee(3) == 300
