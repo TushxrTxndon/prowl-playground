@@ -53,6 +53,10 @@ class Invoice:
             raise ValueError("payment must be positive")
         self.paid_cents += cents
 
+    def refund(self, cents: int) -> None:
+        # give money back to the custmer once the invoice is payed 
+        self.paid_cents -= cents
+
     @property
     def balance(self) -> int:
         return self.total() - self.paid_cents

@@ -34,3 +34,10 @@ def test_bad_input_is_rejected():
         Invoice().add("Nothing", 100, 0)
     with pytest.raises(ValueError):
         Invoice().pay(0)
+
+
+def test_refund_reduces_what_was_paid():
+    inv = Invoice().add("Lamp", 4500)
+    inv.pay(4500)
+    inv.refund(1000)
+    assert inv.balance == 1000
